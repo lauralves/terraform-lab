@@ -1,18 +1,12 @@
 resource "aws_s3_bucket" "bucket-backend" {
   bucket = "tfstate-backend-lab"
 
-  tags = {
-    Name        = "Terraform Bucket Backend Lab"
-    Environment = "dev"
-  }
+  tags = var.tags_dev
 }
 
 resource "aws_s3_bucket" "bucket-class" {
   provider = "aws.sp"
-  bucket = "tfstate-class-lab"
+  bucket   = "tfstate-class-lab"
 
-  tags = {
-    Name        = "Terraform Bucket Class Lab"
-    Environment = "prod"
-  }
+  tags = var.tags_prod
 }
