@@ -11,3 +11,7 @@ variable "tags_prod" {
     Environment = "prod"
   }
 }
+
+variable "instance_type" {
+  default = "t3.micro"
+}
